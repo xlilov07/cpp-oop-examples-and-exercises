@@ -38,7 +38,66 @@ using namespace std;
 
 
 /*  Solution */
+class Employee{
+    private:
+    int ID;
+    string name;
+    string designation;
+    double salary;
 
+
+    public:
+    Employee(){
+        ID=0;
+        name="unknown";
+        designation="unknown";
+        salary=0;
+
+    }
+    Employee(int id,string n,string des,double sal){
+        ID=id;
+        name=n;
+        designation=des;
+        salary=sal;
+    }
+    //Setter
+    void setID(int ID){
+        this->ID=ID;
+    }
+    void setName(string name){
+        this->name=name;
+    }
+    void setDesignation(string designation){
+        this->designation=designation;
+    }
+    void setSalary(double salary){
+        this->salary=salary;
+    }
+
+    //Getter
+    int getID(){
+        return ID;
+    }
+    string getName(){
+        return name;
+    }
+    string getDesignation(){
+        return designation;
+    }
+
+    double getSalary(){
+        return salary;
+    }
+
+
+     void displayDetails() {
+        cout << "ID: " << ID << endl;
+        cout << "Name: " << name << endl;
+        cout << "Designation: " << designation << endl;
+        cout << "Salary: " << salary << endl;
+        cout << "--------------------" << endl;
+    }
+};
 
 
 int main() {
