@@ -28,34 +28,49 @@ class BankAccount {
     public:
         // Constructor
         BankAccount(int accountNumber, const string &holderName, double initialBalance) {
-            // TODO: Initialize member variables
+            this->accountNumber=accountNumber;
+            this->holderName=holderName;
+            balance=initialBalance;
         }
 
-        // Member functions
-        // TODO: Implement member functions for deposit, withdraw, and check balance
+        void deposite(double amount){
+            if(amount>0){
+                balance +=amount;
+            }else{
+                cout<<"Mumkun olmadi"<<endl;
+            }
+        }
+
+        void withdraw(double amount){
+            if(amount>0 && amount<=balance ){
+                balance -=amount;
+            }else{
+                cout<<"Məbləğ yanlişdir və ya balansinizda kifayət qədər məbləğ yoxdur"<<endl;
+            }
+        }
+
+        double getBalance() const{
+            return balance;
+        }
 };
 
 
 
 int main() {
+    BankAccount account(2007,"Aynur",2551.50);
 
-    // TODO: Create an instance of the BankAccount class
-    // TODO: Test the deposit, withdraw, and check balance operations
 
-    /*
-        You need to complete the implementation of the BankAccount class by:
+    
+    cout<<" Cari balans : "<<account.getBalance()<<endl;
 
-        1. Initializing the member variables in the constructor.
-        2. Implementing member functions for deposit, withdraw, and check balance.
-        3. Testing the functionality of your class in the main function by creating an instance 
-        of BankAccount and performing deposit, withdrawal, and balance checks.
-        
-        Remember to enforce encapsulation by keeping the member variables private and providing public member functions to access and modify them.
+    account.deposite(1200);
+    cout<<"Balans : "<<account.getBalance()<<endl<<endl;
 
-        This exercise will help you practice encapsulation and understand how to hide 
-        implementation details while exposing a controlled interface to the users of your class!
-    */
+    cout<<"Cari balans : "<<account.getBalance()<<endl;
 
+
+    account.withdraw(551.50);
+    cout<<"Balans : "<<account.getBalance()<<endl;
     return 0;
 }
 
