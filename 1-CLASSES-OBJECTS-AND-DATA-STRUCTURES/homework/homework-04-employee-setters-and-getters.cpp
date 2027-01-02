@@ -44,6 +44,55 @@ class Employee {
 
     public:
         // TODO: Implement setters and getters
+        Employee(string name,int age,string position,double salary){
+            this->name=name;
+            this->age=age;
+            this->position=position;
+            this->salary=salary;
+        }
+
+        Employee(){}
+
+        //Setter
+        void setName(const string& name){
+            this->name=name;
+        }
+
+        void setAge(int age){
+            this->age=age;
+        }
+
+        void setPosition(const string& position){
+            this->position=position;
+        }
+
+        void setSalary(double sal){
+            salary=sal;
+        }
+
+        //Getter
+        string getName() const {
+            return name;
+        }
+
+        int getAge() const {
+            return age;
+        }
+
+        string getPosition() const {
+            return position;
+        }
+
+        double getSalary() const {
+            return salary;
+        }
+
+        void displayDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Position: " << position << endl;
+        cout << "Salary: " << salary << endl;
+    }
 
 };
 
@@ -51,7 +100,21 @@ class Employee {
 int main() {
 
     // TODO: Test the Employee class by creating an object, setting attributes, and getting attribute values
+    Employee emp1("Josh",25,"Manager",2500);
+    Employee emp2;
 
+    emp2.setName("Nikita");
+    emp2.setAge(19);
+    emp2.setPosition("Front-end developer");
+    emp2.setSalary(1150);
+
+    cout<<"Employee 1 details: "<<endl;
+    emp1.displayDetails();
+    cout<<endl<<endl;
+
+    cout<<"Employee 2 details: "<<endl;
+    emp2.displayDetails();
+    cout<<endl;
     return 0;
 }
 
